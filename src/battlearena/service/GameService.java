@@ -44,6 +44,10 @@ public class GameService {
         return computer;
     }
 
+    public List<FighterInfo> getAvailableFighters() {
+        return availableFighters;
+    }
+
     public boolean isBattleActive() {
         return isBattleActive;
     }
@@ -69,15 +73,13 @@ public class GameService {
         var maxHP = player.getFighter().getMaxHealthPoints();
         player.getFighter().setHealthPoints(maxHP);
 
-        FighterType computerType = fighterFactory.createRandomFighterType();
-        computer.setFighter(fighterFactory.createFighter(computerType));
+        computer.setFighter(fighterFactory.createRandomFighter());
 
         // Decide who starts
         isPlayerTurn = Math.random() < 0.5;
         isBattleActive = true;
     }
 
-    // Execute only player turn
     public TurnResult executePlayerTurn(PlayerAction action) {
         if (!isBattleActive) {
             throw new IllegalStateException(NO_ACTIVE_BATTLE);
@@ -96,7 +98,6 @@ public class GameService {
         return result;
     }
 
-    // Execute only computer turn
     public TurnResult executeComputerTurn() {
         if (!isBattleActive) {
             throw new IllegalStateException(NO_ACTIVE_BATTLE);
@@ -115,31 +116,6 @@ public class GameService {
         return result;
     }
 
-    // Execute both Player and Computer turn.
-    public List<TurnResult> executeTurn(PlayerAction action) {
-        if (!isBattleActive) {
-            throw new IllegalStateException(NO_ACTIVE_BATTLE);
-        }
-
-        var results = new ArrayList<TurnResult>();
-
-        if (isPlayerTurn) {
-            results.add(executeAction(player, computer, action));
-
-            if (isBattleActive) {
-                results.add(executeComputerAction());
-            }
-        } else {
-            results.add(executeComputerAction());
-
-            if (isBattleActive) {
-                results.add(executeAction(player, computer, action));
-            }
-        }
-
-        return results;
-    }
-
     public GameResult getMatchResult() {
         if (isBattleActive) {
             throw new IllegalStateException(BATTLE_STILL_ACTIVE);
@@ -150,6 +126,20 @@ public class GameService {
         } else {
             return GameResult.LOSS;
         }
+    }
+
+    public void saveMatchHistory() throws IOException {
+        BattleResult result = new BattleResult(
+                player.getName(),
+                player.getFighter().getType(),
+                computer.getFighter().getType(),
+                getMatchResult());
+
+        arenaClient.sendBattleResult(result);
+    }
+
+    public List<BattleResult> getMatchHistory() throws IOException {
+        return arenaClient.getBattleHistory();
     }
 
     private TurnResult executeComputerAction() {
@@ -171,20 +161,6 @@ public class GameService {
         }
     }
 
-    public void saveMatchHistory() throws IOException {
-        BattleResult result = new BattleResult(
-                player.getName(),
-                player.getFighter().getType(),
-                computer.getFighter().getType(),
-                getMatchResult());
-
-        arenaClient.sendBattleResult(result);
-    }
-
-    public List<BattleResult> getMatchHistory() throws IOException {
-        return arenaClient.getBattleHistory();
-    }
-
     private List<FighterInfo> createAvailableFighters() {
         List<FighterInfo> fighters = new ArrayList<>();
 
@@ -193,9 +169,5 @@ public class GameService {
         }
 
         return List.copyOf(fighters);
-    }
-
-    public List<FighterInfo> getAvailableFighters() {
-        return availableFighters;
     }
 }

@@ -11,11 +11,10 @@ import java.util.Scanner;
 import java.util.function.Function;
 
 public class GameUI {
-    FighterType playersFighterType;
+    private static final String SPACER = "========================";
+    private static final String ACTION_REQUEST = "Please, make your choice by entering one of provided numbers...";
+    private static final String INVALID_INPUT = "Invalid input. Please try again.";
     private final Scanner scanner = new Scanner(System.in);
-
-    static final String ACTION_REQUEST = "Please, make your choice by entering one of provided numbers...";
-    static final String INVALID_INPUT = "Invalid input. Please try again.";
 
     private final GameService game;
 
@@ -66,7 +65,7 @@ public class GameUI {
             return;
         }
 
-            System.out.println("========= Battle History ========");
+            System.out.println("========= Battle History =========");
 
         int matchNumber = 1;
 
@@ -79,7 +78,7 @@ public class GameUI {
             System.out.println("Result: " + battleHistory.gameResult());
         }
 
-            System.out.println("==============================");
+            System.out.println(SPACER);
 
         } catch (IOException e) {
             System.out.println("Could not get battle history." + e.getMessage());
@@ -93,18 +92,17 @@ public class GameUI {
         Fighter computerFighter = game.getComputer().getFighter();
 
 
-        System.out.println("==================");
-        System.out.println("   Battle Arena");
-        System.out.println("=================");
+        System.out.println(SPACER);
+        System.out.println("    Battle Arena");
+        System.out.println(SPACER);
 
-        System.out.println("\n" + game.getPlayer().getName() +
-                " (" + playersFighterType.getDisplayName() + ")");
-        System.out.println("          VS");
-        System.out.println("Computer (" + computerFighter.getClass().getSimpleName() + ")");
+        System.out.print(game.getPlayer().getName() + " (" + game.getPlayer().getFighter().getType().getDisplayName() + ")");
+        System.out.print(" VS ");
+        System.out.print("Computer (" + computerFighter.getClass().getSimpleName() + ")\n");
 
-        System.out.println("=======================");
+        System.out.println(SPACER);
         System.out.println("    Battle Started");
-        System.out.println("=========================");
+        System.out.println(SPACER);
 
         while (game.isBattleActive()) {
 
@@ -115,10 +113,10 @@ public class GameUI {
                 System.out.println("Health " + playersFighter.getHealthPoints()
                         + " / " + playersFighter.getMaxHealthPoints());
 
-                System.out.println("\nChoose your action:\n");
+                System.out.println("Choose your action:");
                 System.out.println(" [1] - ATTACK");
                 System.out.println(" [2] - SPECIAL - " + playersFighter.getSpecialAction().getDisplayName());
-                System.out.println("\n-------------------");
+                System.out.println("-------------------");
                 System.out.println("Enter your choice:");
 
             }
@@ -165,7 +163,7 @@ public class GameUI {
             System.out.println("healing done: " + log.healingDone() );;
             System.out.println("Attacker HP: " + log.attackerHP());
             System.out.println("Defender HP: " + log.defenderHP());
-            System.out.println("==============");
+            System.out.println(SPACER);
 
             if (playerTurn && game.isBattleActive()) {
                 pauseBetweenTurns();
@@ -207,8 +205,6 @@ public class GameUI {
 
         game.selectFighter(type);
         System.out.println("Fighter " + type.getDisplayName() + " selected!");
-
-        playersFighterType = type;
     }
 
     private int scanInt() {

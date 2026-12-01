@@ -28,12 +28,9 @@ bin/
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
-.DS_Storebattle_history.txt
-
-# macOS system files
+### MacOS system files ###
 .DS_Store
 **/.DS_Store
 
-# All text files
+### All text files ###
 *.txt
