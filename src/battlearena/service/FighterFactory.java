@@ -15,12 +15,9 @@ public class FighterFactory {
     }
 
 
-    public FighterType createRandomFighterType() {
+    public Fighter createRandomFighter() {
         FighterType[] types = FighterType.values();
-        return types[ThreadLocalRandom.current().nextInt(types.length)];
-    }
-
-    public Fighter createRandomFighter(FighterType fighterType) {
+        var fighterType = types[ThreadLocalRandom.current().nextInt(types.length)];
         return createFighter(fighterType);
     }
 }
