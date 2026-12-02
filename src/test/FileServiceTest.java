@@ -1,6 +1,7 @@
 package test;
 
 import battlearena.server.FileService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -40,5 +41,10 @@ public class FileServiceTest {
         fileService.writeToFile(record);
         fileService.writeToFile(record2);
         assertEquals(List.of(record, record2), fileService.readAll());
+    }
+
+    @AfterEach
+    void tearDown(){
+        fileService = null;
     }
 }
