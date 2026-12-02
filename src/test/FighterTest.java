@@ -60,7 +60,7 @@ public class FighterTest {
     @MethodSource("fightersHealth")
     void setHealthPointsShouldReturnMaxHealthPointsWhenHealthIsOverMaxHealthPoints(Fighter fighter) {
 
-        fighter.setHealthPoints(110);
+        fighter.setHealthPoints(150);
 
         assertEquals(fighter.getMaxHealthPoints(), fighter.getHealthPoints());
     }
